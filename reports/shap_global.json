@@ -1,0 +1,105 @@
+{
+  "model": "HistGradientBoost",
+  "top_features": [
+    {
+      "feature": "card6",
+      "importance": 0.014025
+    },
+    {
+      "feature": "C13",
+      "importance": 0.012265
+    },
+    {
+      "feature": "C11",
+      "importance": 0.010608
+    },
+    {
+      "feature": "TransactionAmt",
+      "importance": 0.010015
+    },
+    {
+      "feature": "M6",
+      "importance": 0.008305
+    },
+    {
+      "feature": "D10",
+      "importance": 0.008244
+    },
+    {
+      "feature": "V258",
+      "importance": 0.007794
+    },
+    {
+      "feature": "TransactionDT",
+      "importance": 0.007645
+    },
+    {
+      "feature": "C1",
+      "importance": 0.006577
+    },
+    {
+      "feature": "C14",
+      "importance": 0.005358
+    },
+    {
+      "feature": "V70",
+      "importance": 0.005059
+    },
+    {
+      "feature": "D3",
+      "importance": 0.004693
+    },
+    {
+      "feature": "card1",
+      "importance": 0.004172
+    },
+    {
+      "feature": "C9",
+      "importance": 0.003952
+    },
+    {
+      "feature": "D4",
+      "importance": 0.003481
+    },
+    {
+      "feature": "ProductCD",
+      "importance": 0.002893
+    },
+    {
+      "feature": "M4",
+      "importance": 0.002884
+    },
+    {
+      "feature": "D2",
+      "importance": 0.002697
+    },
+    {
+      "feature": "C6",
+      "importance": 0.002502
+    },
+    {
+      "feature": "card3",
+      "importance": 0.002411
+    },
+    {
+      "feature": "D15",
+      "importance": 0.00237
+    },
+    {
+      "feature": "C8",
+      "importance": 0.002363
+    },
+    {
+      "feature": "addr1",
+      "importance": 0.002284
+    },
+    {
+      "feature": "dist1",
+      "importance": 0.001979
+    },
+    {
+      "feature": "V49",
+      "importance": 0.001515
+    }
+  ]
+}

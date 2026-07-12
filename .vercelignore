@@ -1,0 +1,19 @@
+# Keep the serverless upload small — exclude the dataset and dev-only files.
+archive/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.claude/
+docs/
+notes.txt
+*.docx
+scratch_*
+reports/figures/
+requirements-dev.txt
+Dockerfile
+.dockerignore
+Procfile
+render.yaml

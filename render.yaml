@@ -1,0 +1,10 @@
+# One-click deploy config for Render (https://render.com).
+# Push this repo to GitHub, then "New + > Blueprint" and point it here.
+services:
+  - type: web
+    name: zero-trust-fraud
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true

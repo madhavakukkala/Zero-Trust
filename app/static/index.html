@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Trust Fraud Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Inter for UI/data · Newsreader italic stands in for "Victor Serif" (swap in
+       the licensed Victor Serif file and it takes precedence via the font stack). -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <span class="brand">
+        <svg class="logo" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M13 1.8 L22.2 5 V12.6 C22.2 18.7 18.3 22.6 13 24.2 C7.7 22.6 3.8 18.7 3.8 12.6 V5 Z"
+                fill="#12643f"/>
+          <path d="M8.8 13 L11.6 15.8 L17.4 9.6" stroke="#fff" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">Zero-Trust</span>
+      </span>
+      <span id="model-tag" class="nav-model">—</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Never trust — always verify</p>
+      <h1>The Security <em>Trinity.</em></h1>
+      <p class="lede">
+        A Zero-Trust framework for mobile-banking fraud detection — pairing
+        continuous authentication and benchmarked machine learning with
+        <em>explainable</em> intelligence.
+      </p>
+    </div>
+  </header>
+
+  <!-- Pillars -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The foundation</span>
+        <h2>Three pillars of trust.</h2>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <span class="num">01</span>
+          <h3>Confidentiality</h3>
+          <p>End-to-end encryption, tokenization and transient session keys
+             protect every payload in motion.</p>
+        </article>
+        <article class="pillar">
+          <span class="num">02</span>
+          <h3>Continuous Authentication</h3>
+          <p>Session-long behavioural scoring replaces static PINs. Risk is
+             re-evaluated on every action.</p>
+        </article>
+        <article class="pillar">
+          <span class="num">03</span>
+          <h3>Device Trust</h3>
+          <p>Client posture checks gate access before sensitive data ever leaves
+             the device.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk engine -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Live</span>
+        <h2>The risk engine.</h2>
+        <p>Score a transaction and receive a Zero-Trust decision, explained.</p>
+      </div>
+
+      <div class="engine">
+        <form id="score-form" class="panel">
+          <div id="form-fields" class="form-grid"></div>
+          <button type="submit" class="btn" id="score-btn">Evaluate transaction</button>
+        </form>
+
+        <div id="result" class="panel result hidden">
+          <div class="result-top">
+            <div class="gauge">
+              <div class="gauge-center">
+                <span id="trust-score">–</span>
+                <small>trust index</small>
+              </div>
+            </div>
+            <div class="result-meta">
+              <span id="risk-band" class="pill">–</span>
+              <div class="kv"><span>Fraud probability</span><b id="fraud-prob">–</b></div>
+              <div class="kv"><span>Recommended action</span><b id="action">–</b></div>
+              <div class="kv"><span>Decision threshold</span><b id="threshold">–</b></div>
+            </div>
+          </div>
+          <div class="why">
+            <span class="kicker small">Why this decision</span>
+            <div id="explanation" class="explanation"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Evidence</span>
+        <h2>Model benchmark.</h2>
+        <p id="benchmark-caption">Ranked by ROC-AUC on a held-out test set.</p>
+      </div>
+      <div class="panel table-panel">
+        <table id="benchmark-table" class="table">
+          <thead>
+            <tr><th>Model</th><th>ROC-AUC</th><th>Recall</th><th>Precision</th>
+                <th>F1</th><th>Accuracy</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHAP -->
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Explainability</span>
+        <h2>What drives the model.</h2>
+        <p>Global feature importance across every decision — permutation importance
+           over the raw transaction signals.</p>
+      </div>
+      <div class="panel" id="shap-chart"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="brand">
+        <svg class="logo" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M13 1.8 L22.2 5 V12.6 C22.2 18.7 18.3 22.6 13 24.2 C7.7 22.6 3.8 18.7 3.8 12.6 V5 Z"
+                fill="#12643f"/>
+          <path d="M8.8 13 L11.6 15.8 L17.4 9.6" stroke="#fff" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">Zero-Trust</span>
+      </span>
+      <p>IEEE-CIS dataset · explainable-AI scoring · scikit-learn + FastAPI</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

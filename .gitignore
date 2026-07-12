@@ -1,0 +1,30 @@
+# Data (large IEEE-CIS CSVs — never commit, 1.3 GB)
+archive/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node / Vercel
+node_modules/
+.vercel/
+
+# Claude Code local settings (personal)
+.claude/
+
+# Generated figures (kept out; model + report JSONs ARE committed for deploy)
+reports/figures/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+scratch_*.txt
+scratch_*.png
+
+# NOTE: models/*.joblib, models/feature_meta.json and reports/*.json are
+# intentionally NOT ignored — the deployed app serves these prebuilt artifacts.

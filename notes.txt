@@ -1,0 +1,194 @@
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score,
+    confusion_matrix
+)
+
+results = []
+
+for name, model in models.items():
+
+    pred = model.predict(X_test)
+    prob = model.predict_proba(X_test)[:,1]
+
+    acc = accuracy_score(y_test,pred)
+    pre = precision_score(y_test,pred)
+    rec = recall_score(y_test,pred)
+    f1 = f1_score(y_test,pred)
+    auc = roc_auc_score(y_test,prob)
+
+    print("\n",name)
+    print("Accuracy :",acc)
+    print("Precision:",pre)
+    print("Recall   :",rec)
+    print("F1 Score :",f1)
+    print("ROC AUC  :",auc)
+    print("Confusion Matrix")
+    print(confusion_matrix(y_test,pred))
+
+    results.append([name,acc,pre,rec,f1,auc])
+
+results = pd.DataFrame(results,
+                       columns=["Model","Accuracy","Precision","Recall","F1","ROC_AUC"])
+
+results.sort_values("ROC_AUC",ascending=False)
+
+
+
+-----------------------
+for name, model in models.items():
+    print(f"Training {name}...")
+
+    model.fit(X_train, y_train)
+
+print("Training Complete")
+
+
+------------------------
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import AdaBoostClassifier
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+from catboost import CatBoostClassifier
+
+ada = AdaBoostClassifier(
+    estimator=DecisionTreeClassifier(max_depth=1,
+                                     class_weight="balanced",
+                                     random_state=42),
+    n_estimators=100,
+    learning_rate=0.5,
+    random_state=42
+)
+
+xgb = XGBClassifier(
+    n_estimators=300,
+    learning_rate=0.05,
+    max_depth=6,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    scale_pos_weight=scale_pos_weight,
+    eval_metric="logloss",
+    random_state=42,
+    n_jobs=-1
+)
+
+lgb = LGBMClassifier(
+    n_estimators=300,
+    learning_rate=0.05,
+    num_leaves=31,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    class_weight="balanced",
+    random_state=42
+)
+
+cat = CatBoostClassifier(
+    iterations=300,
+    learning_rate=0.05,
+    depth=6,
+    loss_function="Logloss",
+    verbose=False,
+    random_seed=42,
+    class_weights=[1, scale_pos_weight]
+)
+
+models = {
+    "AdaBoost": ada,
+    "XGBoost": xgb,
+    "LightGBM": lgb,
+    "CatBoost": cat
+}
+
+
+
+-------------------------
+
+
+pos = (y_train == 1).sum()
+neg = (y_train == 0).sum()
+
+scale_pos_weight = neg / pos
+
+print(scale_pos_weight)
+
+
+-------------------------
+
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+
+cat_cols = X_train.select_dtypes(include='object').columns
+
+num_cols = X_train.select_dtypes(exclude='object').columns
+
+numeric_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="median"))
+])
+
+categorical_transformer = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("onehot", OneHotEncoder(handle_unknown="ignore"))
+])
+
+preprocessor = ColumnTransformer([
+    ("num", numeric_transformer, num_cols),
+    ("cat", categorical_transformer, cat_cols)
+])
+
+X_train = preprocessor.fit_transform(X_train)
+X_test = preprocessor.transform(X_test)
+
+print(X_train.shape)
+
+
+---------------------
+
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    stratify=y,
+    random_state=42
+)
+
+
+---------------------------------
+
+y = df["isFraud"]
+
+X = df.drop(columns=["isFraud","TransactionID"])
+
+# Remove columns with >90% missing values
+missing = X.isnull().mean()
+
+drop_cols = missing[missing > 0.90].index
+
+X = X.drop(columns=drop_cols)
+
+print(X.shape)
+
+
+-----------------------------------
+
+
+import pandas as pd
+import numpy as np
+
+tr = pd.read_csv('/kaggle/input/datasets/lnasiri007/ieeecis-fraud-detection/train_transaction.csv')
+idn = pd.read_csv('/kaggle/input/datasets/lnasiri007/ieeecis-fraud-detection/train_identity.csv')
+
+df = tr.merge(idn, on='TransactionID', how='left')
+
+print(df.shape)
+
+
+----------------------
+

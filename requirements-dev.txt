@@ -1,0 +1,8 @@
+# Full development / training dependencies.
+#   pip install -r requirements-dev.txt
+# Adds the gradient-boosting libraries used only for benchmarking in
+# `python -m src.train` (the served model is scikit-learn-native).
+-r requirements.txt
+
+xgboost>=2.0
+lightgbm>=4.0

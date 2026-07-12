@@ -1,0 +1,18 @@
+# Never ship the large dataset or dev cruft into the image
+archive/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.claude/
+docs/
+notes.txt
+*.docx
+scratch_*
+reports/figures/
+requirements-dev.txt
+api/
+vercel.json
+.vercelignore

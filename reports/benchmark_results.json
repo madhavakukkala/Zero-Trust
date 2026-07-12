@@ -1,0 +1,124 @@
+{
+  "results": [
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9408,
+      "precision": 0.3322,
+      "recall": 0.6833,
+      "f1": 0.447,
+      "roc_auc": 0.9113,
+      "train_seconds": 18.09,
+      "confusion_matrix": [
+        [
+          11003,
+          577
+        ],
+        [
+          133,
+          287
+        ]
+      ]
+    },
+    {
+      "model": "LightGBM",
+      "accuracy": 0.9398,
+      "precision": 0.3276,
+      "recall": 0.6833,
+      "f1": 0.4429,
+      "roc_auc": 0.9073,
+      "train_seconds": 8.17,
+      "confusion_matrix": [
+        [
+          10991,
+          589
+        ],
+        [
+          133,
+          287
+        ]
+      ]
+    },
+    {
+      "model": "HistGradientBoost",
+      "accuracy": 0.8987,
+      "precision": 0.2213,
+      "recall": 0.7524,
+      "f1": 0.342,
+      "roc_auc": 0.9047,
+      "train_seconds": 20.48,
+      "confusion_matrix": [
+        [
+          10468,
+          1112
+        ],
+        [
+          104,
+          316
+        ]
+      ]
+    },
+    {
+      "model": "RandomForest",
+      "accuracy": 0.9733,
+      "precision": 0.9098,
+      "recall": 0.2643,
+      "f1": 0.4096,
+      "roc_auc": 0.8958,
+      "train_seconds": 16.96,
+      "confusion_matrix": [
+        [
+          11569,
+          11
+        ],
+        [
+          309,
+          111
+        ]
+      ]
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.8545,
+      "precision": 0.1543,
+      "recall": 0.7048,
+      "f1": 0.2532,
+      "roc_auc": 0.8452,
+      "train_seconds": 24.06,
+      "confusion_matrix": [
+        [
+          9958,
+          1622
+        ],
+        [
+          124,
+          296
+        ]
+      ]
+    },
+    {
+      "model": "AdaBoost",
+      "accuracy": 0.9545,
+      "precision": 0.324,
+      "recall": 0.2762,
+      "f1": 0.2982,
+      "roc_auc": 0.6276,
+      "train_seconds": 5.11,
+      "confusion_matrix": [
+        [
+          11338,
+          242
+        ],
+        [
+          304,
+          116
+        ]
+      ]
+    }
+  ],
+  "best_model": "XGBoost",
+  "served_model": "HistGradientBoost",
+  "n_rows": 60000,
+  "n_features": 420,
+  "fraud_rate": 0.035,
+  "sample_rows": 60000
+}
