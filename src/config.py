@@ -48,6 +48,11 @@ MISSING_THRESHOLD = 0.90
 TEST_SIZE = 0.20
 RANDOM_STATE = 42
 
-# Ensure output directories exist on import.
+# Ensure output directories exist on import. On serverless hosts (e.g. Vercel)
+# the filesystem is read-only, so this is best-effort — serving reads prebuilt
+# artifacts and never needs to write.
 for _d in (MODELS_DIR, REPORTS_DIR, FIGURES_DIR):
-    _d.mkdir(parents=True, exist_ok=True)
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass

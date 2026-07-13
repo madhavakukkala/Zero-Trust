@@ -99,10 +99,18 @@ def predict(payload: TransactionInput):
         return JSONResponse({"error": "Model not trained. Run `python -m src.train`."}, 503)
 
 
-# Static assets + SPA entry point.
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+# Static assets + SPA entry point. Mount defensively — if the assets are not
+# bundled (misconfigured serverless deploy) the API still starts instead of
+# crashing the whole function on import.
+if STATIC_DIR.is_dir():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC_DIR / "index.html")
+    idx = STATIC_DIR / "index.html"
+    if idx.exists():
+        return FileResponse(idx)
+    return JSONResponse(
+        {"error": "Static assets not found. API is up — try /api/health."}, 500
+    )

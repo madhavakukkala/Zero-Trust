@@ -6,6 +6,8 @@ uvicorn[standard]>=0.27
 python-multipart>=0.0.6
 pydantic>=2.5
 pandas>=2.0
-numpy>=1.24
-scikit-learn>=1.3
+numpy>=1.24,<3
+# Pinned to the version the model artifact was trained with so the pickle loads
+# cleanly in a fresh (e.g. serverless) environment.
+scikit-learn==1.7.1
 joblib>=1.3
