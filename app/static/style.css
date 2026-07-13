@@ -154,7 +154,7 @@ h1, h2, h3 { font-family: var(--sans); letter-spacing: -0.7px; font-weight: 600;
 .exp-row.down .exp-tag { color: #157a43; }
 
 /* Table */
-.table-panel { padding: 10px 32px; }
+.table-panel { padding: 10px 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .table th, .table td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--line); }
 .table th { color: var(--ink-soft); font-weight: 500; font-size: 13px; }
@@ -176,6 +176,7 @@ h1, h2, h3 { font-family: var(--sans); letter-spacing: -0.7px; font-weight: 600;
 .footer .wrap { display: flex; align-items: center; justify-content: space-between; }
 .footer p { margin: 0; font-size: 13px; }
 
+/* ---- Tablet ---- */
 @media (max-width: 820px) {
   .hero { padding: 84px 0 60px; }
   .hero h1 { font-size: 48px; letter-spacing: -1.6px; }
@@ -185,4 +186,54 @@ h1, h2, h3 { font-family: var(--sans); letter-spacing: -0.7px; font-weight: 600;
   .pillars { grid-template-columns: 1fr; }
   .engine { grid-template-columns: 1fr; }
   .footer .wrap { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+
+  .nav-inner { padding-top: 12px; padding-bottom: 12px; }
+  .nav-model { font-size: 12px; }
+
+  .hero { padding: 56px 0 44px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.2px; }
+  .eyebrow { font-size: 18px; margin-bottom: 12px; }
+  .lede { font-size: 17px; margin-top: 18px; }
+
+  .section { padding: 48px 0; }
+  .section-head { margin-bottom: 26px; }
+  .section-head h2 { font-size: 28px; letter-spacing: -0.8px; }
+  .section-head p { font-size: 16px; }
+
+  .panel { padding: 22px; border-radius: 14px; }
+  .pillar { padding: 26px 22px; }
+  .num { font-size: 34px; margin-bottom: 14px; }
+
+  /* Form: single column, comfortable tap targets */
+  .form-grid { grid-template-columns: 1fr; gap: 14px; }
+  .field input, .field select { font-size: 16px; padding: 12px 13px; } /* 16px avoids iOS zoom */
+  .btn { padding: 15px; }
+
+  /* Result: stack the gauge above the details, centered */
+  .result-top { flex-direction: column; align-items: stretch; gap: 20px; text-align: center; }
+  .gauge { margin: 0 auto; }
+  .pill { align-self: center; }
+  .kv { text-align: left; }
+
+  /* Benchmark table: tighter cells, still horizontally scrollable in its card */
+  .table-panel { padding: 6px 16px; }
+  .table { font-size: 13px; min-width: 460px; }
+  .table th, .table td { padding: 12px 9px; }
+  .tag-best { font-size: 12px; margin-left: 6px; }
+
+  /* Importance chart */
+  .shap-row { grid-template-columns: 74px 1fr 46px; gap: 10px; font-size: 13px; }
+}
+
+/* ---- Small phones ---- */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 33px; }
+  .section-head h2 { font-size: 25px; }
+  .gauge { width: 104px; height: 104px; flex-basis: 104px; }
+  .gauge-center span { font-size: 36px; }
 }
